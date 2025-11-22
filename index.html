@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>توثيق واتساب وانستجرام</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family:  Tahoma , sans-serif;
+    background: black;
+    color: #fff;
+  }
+
+  /* خلفية نجوم متحركة */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+
+  .center-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 30, 0.6);
+    padding: 30px;
+    border-radius: 20px;
+    width: 310px;
+    text-align: center;
+    box-shadow: 0 0 20px #7700ff;
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+  }
+
+  .box-input {
+    margin: 15px 0;
+  }
+
+  input {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    margin: 5px;
+    text-align: center;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #111;
+    color: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
+  }
+
+  #enterBtn, #submitNum {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    background: #ff00ff;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 12px #ff00ff;
+  }
+
+  #phoneSection {
+    display: none;
+  }
+
+  #phoneInput {
+    width: 200px;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: #111;
+    color: #fff;
+    margin-top: 10px;
+    box-shadow: 0 0 10px #00eaff;
+  }
+
+  #resultMsg {
+    display: none;
+    margin-top: 20px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff00ff;
+    text-shadow: 0 0 12px #ff00ff;
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- صفحة الكود -->
+<div class="center-box" id="passSection">
+  <div class="title">ادخل بسورد الدخول</div>
+
+  <div class="box-input">
+    <input maxlength="1" id="d1" />
+    <input maxlength="1" id="d2" />
+    <input maxlength="1" id="d3" />
+    <input maxlength="1" id="d4" />
+  </div>
+
+  <button id="enterBtn">دخول</button>
+
+  <p style="margin-top:15px;color:#aaa;font-size:14px;">
+    لشراء كود تواصل مع المطور:<br>
+    01224155567 – السعر 230ج
+  </p>
+</div>
+
+<!-- صفحة كتابة الرقم -->
+<div class="center-box" id="phoneSection">
+
+  <!-- الجملة الجديدة هنا -->
+  <div class="title" style="font-size:19px;">يجب تحميل واتساب الأعمال أولاً</div>
+
+  <div class="title">اكتب رقمك بإضافة +20</div>
+
+  <input id="phoneInput" placeholder="+20xxxxxxxxx" />
+
+  <br>
+  <button id="submitNum">إرسال</button>
+
+  <div id="resultMsg">تم توثيق رقمك</div>
+</div>
+
+<div class="footer">
+  جميع الحقوق محفوظة – رونــي البحــيرة 2025-2026
+</div>
+
+<script>
+// 33 كود دخول
+let validCodes = [
+  "1902", "5521", "7734", "1129", "7740", "9921", "3340", "1455",
+  "6610", "8299", "7102", "1200", "3349", "7282", "9011", "4420",
+  "5550", "9912", "7633", "8884", "4782", "3301", "8210", "5519",
+  "6661", "7002", "8033", "9900", "4411", "2234", "5321", "8802",
+  "1110"
+];
+
+// التحقق من الكود
+function checkPass() {
+  let code = d1.value + d2.value + d3.value + d4.value;
+
+  if (validCodes.includes(code)) {
+    validCodes = validCodes.filter(c => c !== code);
+    passSection.style.display = "none";
+    phoneSection.style.display = "block";
+  } else {
+    alert("الكود غير صحيح ❌");
+  }
+}
+
+enterBtn.onclick = checkPass;
+
+// بعد كتابة الرقم
+submitNum.onclick = () => {
+  if (phoneInput.value.trim() === "")
+    return alert("اكتب الرقم!");
+  resultMsg.style.display = "block";
+};
+
+// خلفية النجوم
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for (let i = 0; i < 250; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    speed: Math.random() * 2 + 0.5
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "white";
+
+  stars.forEach(star => {
+    ctx.fillRect(star.x, star.y, 2, 2);
+    star.y += star.speed;
+    if (star.y > canvas.height) {
+      star.y = 0;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
